@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cari Suku Cadang Motor Kustom</title>
+<meta name="claude:search" content="Prototipe alat pencarian suku cadang motor kustom berdasarkan gaya seperti chopper, bobber, cafe racer, atau scrambler. Pengguna memilih gaya, rentang harga, dan wilayah pencarian, lalu melihat kategori part yang cocok lengkap dengan tautan langsung ke pencarian di Tokopedia, Shopee, eBay, dan AliExpress. Tersedia juga pratinjau konsep berupa sketsa motor yang menyorot bagian terpilih. Mirip build-sheet bengkel kustom dalam bentuk digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEAE3; --panel:#F7F5F0; --ink:#211E1A; --muted:#6B655C; --line:#D8D2C6;
+  --accent:#9C4A26; --accent-ink:#FFFFFF; --brass:#7A6B35;
+  --blueprint-bg:#1B2430; --blueprint-line:#9FC6E0; --danger:#A5302A;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#17150F; --panel:#211D16; --ink:#EDE7DB; --muted:#A79E8E; --line:#39332A;
+    --accent:#C97A4A; --accent-ink:#17150F; --brass:#C3A94D;
+    --blueprint-bg:#0E1620; --blueprint-line:#6FA8CB; --danger:#D9736B;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17150F; --panel:#211D16; --ink:#EDE7DB; --muted:#A79E8E; --line:#39332A;
+  --accent:#C97A4A; --accent-ink:#17150F; --brass:#C3A94D;
+  --blueprint-bg:#0E1620; --blueprint-line:#6FA8CB; --danger:#D9736B;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,.brand{font-family:'Oswald',Impact,'Arial Narrow',sans-serif;font-weight:600;letter-spacing:.2px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.brand{font-size:22px}
+.tagline{color:var(--muted);font-size:13px;max-width:220px;text-align:right}
+section{margin-bottom:34px}
+h2{font-size:15px;color:var(--muted);margin:0 0 14px;font-weight:600;letter-spacing:.3px}
+.field{margin-bottom:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:3px;font-size:14px;cursor:pointer;font-family:'Oswald',sans-serif}
+.chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text],input[type=number]{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 10px;border-radius:3px;font-size:14px;width:100%}
+.price-row input{max-width:130px}
+.segmented{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.segmented button{background:var(--panel);color:var(--ink);border:none;padding:7px 11px;font-size:12.5px;cursor:pointer;border-right:1px solid var(--line)}
+.segmented button:last-child{border-right:none}
+.segmented button.active{background:var(--brass);color:var(--accent-ink)}
+.btn-primary{background:var(--ink);color:var(--bg);border:none;padding:11px 22px;font-size:14px;border-radius:3px;cursor:pointer;font-family:'Oswald',sans-serif;letter-spacing:.3px}
+.btn-primary:hover{opacity:.88}
+.btn-secondary{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 16px;font-size:13px;border-radius:3px;cursor:pointer}
+.err{color:var(--danger);font-size:13px;margin-top:8px;display:none}
+.part{border-left:3px solid var(--accent);padding:12px 0 12px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.part:last-child{border-bottom:none}
+.part input[type=checkbox]{margin-top:4px;width:16px;height:16px;accent-color:var(--accent)}
+.part-body{flex:1}
+.part-name{font-weight:600;font-size:15px}
+.part-desc{color:var(--muted);font-size:13px;margin:3px 0 8px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:12px;color:var(--ink);border:1px solid var(--line);padding:5px 10px;border-radius:3px;text-decoration:none}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.note{font-size:12px;color:var(--muted);margin-top:10px;min-height:14px}
+#results,#preview{display:none}
+.refine{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.refine input{flex:1;min-width:200px}
+#preview .panel{background:var(--blueprint-bg);border-radius:6px;padding:20px}
+#preview svg{width:100%;height:auto;display:block}
+#preview .caption{color:#D8E4EC;font-size:13px;margin-top:12px}
+#preview .disclaimer{color:#8FA6B5;font-size:12px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Garasi Cari</div>
+  <div class="tagline">Pencarian suku cadang motor kustom lintas marketplace</div>
+</header>
+
+<section>
+  <h2>Gaya, harga, wilayah</h2>
+  <div class="field">
+    <label>Gaya motor</label>
+    <div class="chips" id="styleChips">
+      <button class="chip" data-style="chopper">Chopper</button>
+      <button class="chip" data-style="bobber">Bobber</button>
+      <button class="chip" data-style="cafe">Café racer</button>
+      <button class="chip" data-style="scrambler">Scrambler</button>
+    </div>
+  </div>
+  <div class="field">
+    <label>Atau ketik gaya lain</label>
+    <input type="text" id="customStyle" placeholder="mis. flat tracker, rat bike...">
+  </div>
+  <div class="field">
+    <label>Rentang harga (Rp)</label>
+    <div class="row price-row">
+      <input type="number" id="priceMin" placeholder="Minimum">
+      <input type="number" id="priceMax" placeholder="Maksimum">
+    </div>
+  </div>
+  <div class="field">
+    <label>Wilayah</label>
+    <div class="segmented" id="regionSeg">
+      <button data-region="domestik" class="active">Domestik</button>
+      <button data-region="intl">Internasional</button>
+      <button data-region="both">Keduanya</button>
+    </div>
+  </div>
+  <button class="btn-primary" id="searchBtn">Cari suku cadang</button>
+  <div class="err" id="searchErr">Pilih salah satu gaya, atau ketik gaya kustom dulu.</div>
+</section>
+
+<section id="results">
+  <h2 id="resultsHeading">Kategori part</h2>
+  <div id="partsList"></div>
+  <div class="refine">
+    <input type="text" id="refineInput" placeholder="Perjelas kata kunci, opsional (mis. warna hitam, ukuran 1 inci)">
+    <button class="btn-secondary" id="refineBtn">Perbarui tautan</button>
+  </div>
+  <div class="note" id="priceNote"></div>
+  <button class="btn-primary" id="previewBtn" style="margin-top:20px">Lihat pratinjau konsep</button>
+  <div class="err" id="previewErr">Centang minimal satu part dulu.</div>
+</section>
+
+<section id="preview">
+  <h2>Pratinjau konsep</h2>
+  <div class="panel">
+    <svg viewBox="0 0 400 170" id="bikeSvg">
+      <g stroke="var(--blueprint-line)" fill="none" stroke-width="2">
+        <circle cx="70" cy="122" r="34"/>
+        <circle cx="320" cy="122" r="34"/>
+        <path d="M70,122 L95,75 L160,60 L230,65 L300,95"/>
+        <path d="M230,65 L255,30 L280,25"/>
+        <path d="M160,60 L150,40 L185,40 L195,60"/>
+      </g>
+      <circle class="zone" data-zone="0" cx="267" cy="27" r="8" fill="var(--blueprint-bg)" stroke="var(--blueprint-line)" stroke-width="2"/>
+      <circle class="zone" data-zone="1" cx="300" cy="95" r="8" fill="var(--blueprint-bg)" stroke="var(--blueprint-line)" stroke-width="2"/>
+      <circle class="zone" data-zone="2" cx="178" cy="48" r="8" fill="var(--blueprint-bg)" stroke="var(--blueprint-line)" stroke-width="2"/>
+      <circle class="zone" data-zone="3" cx="95" cy="90" r="8" fill="var(--blueprint-bg)" stroke="var(--blueprint-line)" stroke-width="2"/>
+    </svg>
+    <div class="caption" id="previewCaption"></div>
+    <div class="disclaimer">Ilustrasi konsep, bukan render 3D sesungguhnya — versi penuh akan memakai generator image-to-3D atas foto part asli.</div>
+  </div>
+</section>
+
+<footer>Prototipe antarmuka. Tombol pencarian membuka hasil nyata di tiap marketplace; data part di sini masih contoh ilustratif.</footer>
+</div>
+
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+const PARTS = {
+  chopper:[
+    {name:"Setang ape-hanger",desc:"Setang tinggi melengkung, ciri utama gaya chopper.",q:"setang ape hanger motor custom"},
+    {name:"Garpu depan panjang",desc:"Fork diperpanjang untuk rake yang dramatis.",q:"garpu depan panjang motor custom"},
+    {name:"Rangka hardtail",desc:"Rangka kaku tanpa suspensi belakang.",q:"rangka hardtail motor custom"},
+    {name:"Tangki teardrop",desc:"Tangki ramping berbentuk tetes air.",q:"tangki bensin teardrop motor custom"}
+  ],
+  bobber:[
+    {name:"Jok solo",desc:"Jok tunggal, ciri khas tampilan bobber.",q:"jok solo motor custom"},
+    {name:"Spakbor bobbed",desc:"Spakbor dipotong pendek dan minimalis.",q:"spakbor pendek motor custom"},
+    {name:"Ban gambot",desc:"Ban lebar untuk kesan kekar.",q:"ban gambot motor custom"},
+    {name:"Knalpot pendek",desc:"Pipa knalpot pendek, suara lebih garang.",q:"knalpot pendek motor custom"}
+  ],
+  cafe:[
+    {name:"Setang clip-on",desc:"Setang rendah menempel di fork, posisi menunduk.",q:"setang clip on motor custom"},
+    {name:"Jok buntut tawon",desc:"Jok ramping dengan ekor meruncing.",q:"jok cafe racer buntut tawon"},
+    {name:"Footpeg rearset",desc:"Pijakan kaki digeser ke belakang-atas.",q:"footpeg rearset motor custom"},
+    {name:"Knalpot megaphone",desc:"Ujung knalpot melebar, khas gaya balap klasik.",q:"knalpot megaphone motor custom"}
+  ],
+  scrambler:[
+    {name:"Knalpot tinggi",desc:"Posisi knalpot naik, menjauh dari lumpur dan air.",q:"knalpot tinggi scrambler motor"},
+    {name:"Ban dual-purpose",desc:"Ban kembang pacul untuk aspal dan tanah.",q:"ban dual purpose motor custom"},
+    {name:"Skid plate",desc:"Pelindung mesin bagian bawah dari benturan.",q:"skid plate motor custom"},
+    {name:"Handguard",desc:"Pelindung tangan dari ranting dan kerikil.",q:"handguard motor custom"}
+  ]
+};
+
+let selectedStyle = null;
+let currentParts = [];
+let currentRegion = 'domestik';
+
+document.querySelectorAll('#styleChips .chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#styleChips .chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedStyle = btn.dataset.style;
+    document.getElementById('customStyle').value='';
+  });
+});
+document.getElementById('customStyle').addEventListener('input',(e)=>{
+  if(e.target.value.trim()){
+    document.querySelectorAll('#styleChips .chip').forEach(b=>b.classList.remove('active'));
+    selectedStyle = null;
+  }
+});
+document.querySelectorAll('#regionSeg button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#regionSeg button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentRegion = btn.dataset.region;
+    if(document.getElementById('results').style.display==='block') renderParts();
+  });
+});
+
+function marketLinks(q){
+  const e = encodeURIComponent(q);
+  const out = [];
+  if(currentRegion!=='intl'){
+    out.push({label:'Tokopedia',url:`https://www.tokopedia.com/search?q=${e}`});
+    out.push({label:'Shopee',url:`https://shopee.co.id/search?keyword=${e}`});
+  }
+  if(currentRegion!=='domestik'){
+    out.push({label:'eBay',url:`https://www.ebay.com/sch/i.html?_nkw=${e}`});
+    out.push({label:'AliExpress',url:`https://www.aliexpress.com/wholesale?SearchText=${e}`});
+  }
+  return out;
+}
+
+function renderParts(){
+  const list = document.getElementById('partsList');
+  list.innerHTML = '';
+  currentParts.forEach((p,i)=>{
+    const links = marketLinks(p.q).map(l=>`<a href="${l.url}" target="_blank" rel="noopener">Cari di ${l.label}</a>`).join('');
+    const div = document.createElement('div');
+    div.className='part';
+    div.innerHTML = `<input type="checkbox" data-idx="${i}">
+      <div class="part-body">
+        <div class="part-name">${esc(p.name)}</div>
+        <div class="part-desc">${esc(p.desc)}</div>
+        <div class="links">${links}</div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+document.getElementById('searchBtn').addEventListener('click',()=>{
+  const custom = document.getElementById('customStyle').value.trim();
+  const err = document.getElementById('searchErr');
+  if(!selectedStyle && !custom){ err.style.display='block'; return; }
+  err.style.display='none';
+  document.getElementById('preview').style.display='none';
+
+  if(selectedStyle && PARTS[selectedStyle]){
+    currentParts = PARTS[selectedStyle];
+    document.getElementById('resultsHeading').textContent = `Kategori part untuk gaya ${document.querySelector('#styleChips .chip.active').textContent}`;
+  } else {
+    currentParts = [{name:custom,desc:'Gaya ini belum dipetakan jadi kategori part di demo ini — berikut pencarian umum dengan kata kuncimu.',q:custom+' motor custom'}];
+    document.getElementById('resultsHeading').textContent = `Hasil untuk "${esc(custom)}"`;
+  }
+  renderParts();
+  const min = document.getElementById('priceMin').value;
+  const max = document.getElementById('priceMax').value;
+  const priceNote = document.getElementById('priceNote');
+  priceNote.textContent = (min||max) ? `Rentang harga yang kamu set: Rp${min||'0'} – Rp${max||'∞'}. Sesuaikan lagi filter harga di tiap marketplace saat membuka tautan.` : '';
+  document.getElementById('results').style.display='block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+document.getElementById('refineBtn').addEventListener('click',()=>{
+  const extra = document.getElementById('refineInput').value.trim();
+  document.querySelectorAll('#partsList .part').forEach((div,i)=>{
+    const base = currentParts[i].q;
+    const q = extra ? `${base} ${extra}` : base;
+    const links = marketLinks(q).map(l=>`<a href="${l.url}" target="_blank" rel="noopener">Cari di ${l.label}</a>`).join('');
+    div.querySelector('.links').innerHTML = links;
+  });
+});
+
+document.getElementById('previewBtn').addEventListener('click',()=>{
+  const checked = Array.from(document.querySelectorAll('#partsList input[type=checkbox]:checked'));
+  const err = document.getElementById('previewErr');
+  if(checked.length===0){ err.style.display='block'; return; }
+  err.style.display='none';
+  document.querySelectorAll('#bikeSvg .zone').forEach(z=>{z.style.fill='var(--blueprint-bg)';z.style.opacity='.5';});
+  checked.forEach((cb,i)=>{
+    const zone = document.querySelector(`#bikeSvg .zone[data-zone="${i%4}"]`);
+    if(zone){ zone.style.fill='var(--brass)'; zone.style.opacity='1'; }
+  });
+  const names = checked.map(cb=>currentParts[cb.dataset.idx].name).join(', ');
+  document.getElementById('previewCaption').textContent = `Bagian terpilih: ${names}`;
+  document.getElementById('preview').style.display='block';
+  document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
