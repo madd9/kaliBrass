@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cari Suku Cadang Motor Kustom</title>
+<meta name="claude:search" content="Prototipe pencarian suku cadang motor kustom berbentuk konsol bengkel karatan dengan layar tabung, kenop, tuas, odometer, dan efek suara bengkel. Pilih gaya, harga, dan wilayah, pasang part pada sketsa motor berputar, lalu buka tautan pencarian di Tokopedia, Shopee, eBay, atau AliExpress.">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Spray+Paint&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#6d655a;--wall-ink:#17120d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+--riv:radial-gradient(circle,#d8c09a 0 1.5px,#6b4a2c 3px,#120806 4px,#0000 5px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--wall:#0d0a08;--wall-ink:#9d907c}}
+:root[data-theme="dark"]{color-scheme:dark;--wall:#0d0a08;--wall-ink:#9d907c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;padding:14px 8px;background:var(--wall) var(--noise);color:#e9dcae;font:15px/1.45 'Special Elite',monospace}
+button,input{font-family:inherit}
+.plate{position:relative;max-width:920px;margin:0 auto;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:24px 22px;border-radius:14px 6px 20px 4px;border:3px solid #160a06;box-shadow:inset 0 0 40px #000c,0 18px 40px #000a;background:radial-gradient(ellipse at 8% 25%,#b0551f88,#0000 40%),radial-gradient(ellipse at 92% 80%,#1a0503cc,#0000 45%),radial-gradient(ellipse at 68% 4%,#d0701f55,#0000 30%),linear-gradient(135deg,#601d14,#2c0e0a 55%,#512215)}
+.plate::before,.plate::after{content:'';position:absolute;pointer-events:none}
+.plate::before{inset:5px;background:var(--riv) top/58px 12px repeat-x,var(--riv) bottom/58px 12px repeat-x,var(--riv) left/12px 58px repeat-y,var(--riv) right/12px 58px repeat-y}
+.plate::after{inset:0;background:var(--noise);mix-blend-mode:multiply}
+.plate>*{position:relative;z-index:1}
+.head,.deck{grid-column:1/-1}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.brand{font:36px 'Rubik Spray Paint',cursive;color:#ffcf5a;text-shadow:3px 3px 0 #000,-2px 0 #c8321e;rotate:-3deg;animation:flick 4s infinite}
+@keyframes flick{0%,40%,43%,100%{opacity:1}41%,42%{opacity:.35}}
+.tape{font:13px 'Permanent Marker',cursive;color:#2a1d10;background:#cdb98c;padding:5px 16px;rotate:3deg;clip-path:polygon(2% 8%,98% 0,100% 88%,95% 100%,0 92%,3% 50%)}
+.haz{margin-left:auto;padding:7px;rotate:8deg;background:repeating-linear-gradient(45deg,#e8b51c 0 10px,#151008 10px 20px)}
+.haz span{display:block;background:#e8b51c;color:#151008;padding:0 10px;font:12px 'Permanent Marker',cursive}
+.side{display:flex;flex-direction:column;align-items:center;gap:14px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:11px;color:#d9c29a}
+.lamp{width:94px;height:94px;border-radius:50%;border:4px solid #120a05;box-shadow:0 4px 10px #000;background:radial-gradient(circle,#4a3a26 0 22%,#1a130c 36%,#b89a70 52%,#5a4128 60%,#c9ae85 66%,#2b1b10 70%)}
+.lamp.on{background:radial-gradient(circle,#fff6c8 0 14%,#ffab2e 30%,#7a3608 44%,#b89a70 52%,#5a4128 60%,#c9ae85 66%,#2b1b10 70%);box-shadow:0 0 30px #ff9d2eaa;animation:flick 2.2s infinite}
+.lever{position:relative;width:42px;height:64px;border-radius:10px;border:3px solid #120a05;background:linear-gradient(#8a7358,#3d2c1c);cursor:pointer}
+.lever i{position:absolute;left:11px;top:5px;width:14px;height:34px;border-radius:7px;background:linear-gradient(90deg,#eee,#666);box-shadow:0 4px 6px #000;transition:top .15s}
+.lever[aria-pressed=false] i{top:21px}
+.starter{width:92px;height:92px;border-radius:50%;border:7px double #c9ae85;background:radial-gradient(circle at 35% 30%,#ff6a4a,#9c1c0e 55%,#4a0804);color:#fff;font:19px 'Rubik Spray Paint',cursive;cursor:pointer;box-shadow:0 6px 0 #1a0704,0 10px 16px #000;rotate:4deg}
+.starter:active{translate:0 5px;box-shadow:0 1px 0 #1a0704}
+.odo{display:flex;gap:2px;padding:5px;border:2px solid #120a05;border-radius:7px;background:linear-gradient(#c9ae85,#5a4128);rotate:-3deg}
+.odo b{width:15px;height:24px;overflow:hidden;background:#111;color:#f2e8d0;font-size:17px;line-height:24px}
+.odo span{display:block;transition:transform .35s}
+.bezel{padding:15px;border-radius:34px;border:4px solid #0e0703;background:linear-gradient(145deg,#a8885c,#3b2817 30%,#6e5234 60%,#20140b);box-shadow:inset 0 2px 3px #fff5,0 12px 24px #000b;rotate:.5deg}
+.crt{position:relative;min-height:390px;overflow:hidden;padding:18px;border-radius:24px;border:6px solid #120c07;box-shadow:inset 0 0 50px #000;background:radial-gradient(ellipse at 20% 8%,#5d5a48,#262720 45%,#11130f);animation:crt .9s ease-out}
+@keyframes crt{0%{transform:scaleY(.01);filter:brightness(5)}65%{transform:scaleY(1.02)}}
+.crt::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px);animation:roll 8s linear infinite}
+@keyframes roll{to{background-position:0 90px}}
+.page{display:none;position:relative;z-index:1}.page.on{display:block;animation:jit .3s steps(3)}
+@keyframes jit{0%{translate:-9px 0}50%{translate:7px 0}}
+.static{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:var(--noise) #666;mix-blend-mode:screen}
+.static.on{opacity:.75;animation:snow .12s steps(2) infinite}
+@keyframes snow{50%{background-position:37px 61px}}
+h2{font:21px 'Permanent Marker',cursive;color:#ffb347;margin:0 0 14px;rotate:-1.5deg}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:13px}
+.chip{padding:17px 4px;font:19px 'Rubik Spray Paint',cursive;color:#e9dcae;background:#5a4128 var(--noise);background-blend-mode:multiply;border:2px solid #b89a70;cursor:pointer;rotate:-2deg;clip-path:polygon(3% 0,100% 8%,96% 100%,0 91%)}
+.chip:nth-child(even){rotate:2.5deg}
+.chip.on{background:#c8321e;color:#fff;animation:shake .3s}
+@keyframes shake{25%{translate:-5px 0}75%{translate:5px 0}}
+.f{display:block;margin-top:15px}
+input[type=text],input[type=number]{width:100%;margin-top:4px;padding:8px;background:#0e0f0b;border:2px dashed #8a7a52;color:#e9dcae;font-size:14px}
+.err{color:#ff8a6c;min-height:21px;margin:8px 0 0}
+.part{margin-bottom:11px;padding:10px 12px;background:#0009;border:2px solid #6e5a38;border-left:8px solid #c8321e;rotate:-.5deg}
+.part:nth-child(even){rotate:.6deg}.part.in{border-left-color:#7ed957}
+.part label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;cursor:pointer}
+.part p{margin:4px 0 8px;font-size:13px;color:#bcb08c}
+input[type=checkbox]{width:19px;height:19px;accent-color:#7ed957}
+.links{display:flex;flex-wrap:wrap;gap:7px}
+.links a{padding:4px 11px;background:#d9a441;color:#151008;text-decoration:none;font-size:12px;clip-path:polygon(4% 0,100% 8%,96% 100%,0 90%)}
+.links a:hover{background:#ffcf5a}
+.btn{margin-top:8px;padding:7px 15px;font:15px 'Permanent Marker',cursive;background:#c8321e;color:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer;rotate:-1deg}
+.turn{animation:turn 5s ease-in-out infinite alternate}
+@keyframes turn{from{transform:perspective(800px) rotateY(-32deg)}to{transform:perspective(800px) rotateY(32deg)}}
+.bike{width:100%;max-height:230px}
+.bike [data-k]{fill:none;stroke:#8d896f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.bike [data-k].hot{stroke:#ffb347;animation:hot .8s infinite alternate}
+@keyframes hot{from{filter:drop-shadow(0 0 1px #ff5a1f)}to{filter:drop-shadow(0 0 9px #ff5a1f)}}
+.deck{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-end;gap:16px;padding:14px;border-radius:8px;border:3px solid #6e5234;background:#3a2416 var(--noise);background-blend-mode:multiply;rotate:-.5deg}
+.knob{position:relative;width:70px;height:70px;padding:0;border-radius:50%;border:5px solid #2b1b10;box-shadow:0 6px 10px #000;background:radial-gradient(circle,#ddd 0 38%,#0000 39%),repeating-conic-gradient(#bbb 0 6deg,#555 6deg 12deg);transition:transform .2s}
+.knob::after{content:'';position:absolute;left:28px;top:3px;width:5px;height:19px;background:#c8321e}
+button.knob{cursor:pointer}
+input[type=range]{width:125px;accent-color:#c8321e}
+.lens{display:flex;gap:10px}
+.lens button{background:none;border:0;padding:0;color:#e9dcae;font:11px 'Permanent Marker',cursive;cursor:pointer}
+.lens i{display:block;width:48px;height:48px;margin:0 auto 4px;border-radius:50%;border:5px double #c9ae85;background:radial-gradient(circle at 35% 30%,#fff9,var(--c) 35%,#000 92%);box-shadow:0 4px 8px #000}
+.lens .on i{box-shadow:0 0 18px var(--c);filter:brightness(1.6)}
+.gauge{position:relative;width:82px;height:82px;border-radius:50%;border:5px solid #8a6a45;background:radial-gradient(circle,#222 0 6%,#d8cba4 7% 62%,#6b5330 63%)}
+.gauge i{position:absolute;left:34.5px;bottom:36px;width:3px;height:29px;background:#a3160a;transform-origin:50% 100%;transform:rotate(-110deg)}
+.gauge.rev i{animation:rev 1.1s ease-out}
+@keyframes rev{30%{transform:rotate(100deg)}45%{transform:rotate(30deg)}65%{transform:rotate(85deg)}}
+.grille{width:66px;height:66px;border-radius:50%;border:5px solid #6e5234;background:repeating-linear-gradient(60deg,#0b0705 0 5px,#8a6a45 5px 8px)}
+.grille.hit{animation:hit .2s}@keyframes hit{50%{scale:1.13}}
+.gear{position:absolute!important;right:-12px;bottom:-14px;width:62px;height:62px;border-radius:50%;z-index:2!important;pointer-events:none;background:radial-gradient(circle,#140b06 0 20%,#8a6a45 21% 52%,#0000 53%),repeating-conic-gradient(#8a6a45 0 18deg,#0000 18deg 36deg);animation:spin 14s linear infinite}
+.busy .gear{animation-duration:.7s}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{position:fixed;z-index:9;width:4px;height:4px;background:#ffd27a;box-shadow:0 0 7px #ff7a1a;pointer-events:none;animation:fly .6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+footer{max-width:920px;margin:14px auto 0;text-align:center;font-size:12px;color:var(--wall-ink)}
+:focus-visible{outline:3px solid #6fe0ff;outline-offset:2px}
+@media(max-width:620px){.plate{grid-template-columns:minmax(0,1fr);padding:20px 13px}.side{flex-direction:row;flex-wrap:wrap;justify-content:center}.lamp{width:68px;height:68px}.haz{display:none}.crt{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="plate" id="rig">
+  <header class="head">
+    <div class="brand">Garasi Cari</div>
+    <div class="tape">onderdil custom • bengkel liar</div>
+    <div class="haz"><span>AWAS OLI!</span></div>
+  </header>
+  <aside class="side">
+    <div class="unit"><div class="lamp" id="lamp"></div>lampu cari</div>
+    <div class="unit"><button class="lever" id="snd" aria-pressed="true" aria-label="Suara"><i></i></button>suara</div>
+    <div class="unit"><button class="starter" id="start">START</button>cari part</div>
+    <div class="unit"><div class="odo" id="odo"></div>maks (ribu Rp)</div>
+  </aside>
+  <div class="bezel"><div class="crt">
+    <section class="page on">
+      <h2>Mau dirakit jadi apa?</h2>
+      <div class="chips">
+        <button class="chip" data-s="chopper">Chopper</button>
+        <button class="chip" data-s="bobber">Bobber</button>
+        <button class="chip" data-s="cafe">Café racer</button>
+        <button class="chip" data-s="scrambler">Scrambler</button>
+      </div>
+      <label class="f">Atau ketik gaya lain<input type="text" id="custom" placeholder="flat tracker, rat bike..."></label>
+      <label class="f">Harga minimum (Rp)<input type="number" id="min" min="0" placeholder="0"></label>
+      <p class="err" id="err" role="alert"></p>
+      <p>Atur knob harga dan wilayah di bawah, lalu hantam START.</p>
+    </section>
+    <section class="page">
+      <h2 id="title">Onderdil</h2>
+      <p id="note"></p>
+      <div id="list"></div>
+      <label class="f">Belum cocok? Perjelas<input type="text" id="extra" placeholder="hitam doff, 1 inci, Honda CB..."></label>
+      <button class="btn" id="refine">Bongkar lagi</button>
+    </section>
+    <section class="page">
+      <h2>Rakitanmu</h2>
+      <div class="turn"><svg class="bike" viewBox="0 0 400 200" role="img" aria-label="Sketsa motor">
+        <g data-k="tire"><circle cx="78" cy="140" r="42"/><circle cx="332" cy="145" r="38"/></g>
+        <path data-k="frame" d="M78 140L150 152H222L250 80L170 98Z M162 114h54v34h-54z"/>
+        <path data-k="tank" d="M170 91Q204 60 248 77Q232 99 180 99Z"/>
+        <path data-k="seat" d="M108 98Q140 116 170 97"/>
+        <path data-k="fender" d="M36 126Q52 82 110 94"/>
+        <path data-k="fork" d="M250 78L330 145M264 74L343 140"/>
+        <path data-k="bar" d="M252 78L238 32L268 26"/>
+        <path data-k="pipe" d="M212 146Q190 170 160 166L40 162"/>
+        <path data-k="peg" d="M204 152l20 12h16"/>
+        <path data-k="skid" d="M146 160Q188 190 230 156"/>
+      </svg></div>
+      <p>Sketsa konsep berputar, bukan model 3D asli.</p>
+      <div id="build"></div>
+    </section>
+    <div class="static" id="static"></div>
+  </div></div>
+  <nav class="deck">
+    <div class="unit"><div class="knob" id="kp"></div><input type="range" id="max" min="100000" max="20000000" step="100000" value="3000000" aria-label="Harga maksimum">geser: harga maks</div>
+    <div class="lens">
+      <button class="on" style="--c:#3f9b32"><i></i>GARASI</button>
+      <button style="--c:#d86a1c"><i></i>ONDERDIL</button>
+      <button style="--c:#2d65c0"><i></i>RAKITAN</button>
+    </div>
+    <div class="unit"><button class="knob" id="kr" style="transform:rotate(-60deg)" aria-label="Ganti wilayah"></button><span id="rl">DOMESTIK</span>ketuk: wilayah</div>
+    <div class="gauge" id="gauge"><i></i></div>
+    <div class="grille" id="grille"></div>
+  </nav>
+  <div class="gear"></div>
+</main>
+<footer>Prototipe: tautan membuka pencarian asli di marketplace; daftar part masih contoh.</footer>
+<script>
+const P={
+chopper:[["Setang ape-hanger","Setang tinggi melengkung, ciri utama chopper.","setang ape hanger motor custom","bar"],["Garpu depan panjang","Fork diperpanjang untuk rake dramatis.","garpu depan panjang motor custom","fork"],["Rangka hardtail","Rangka kaku tanpa suspensi belakang.","rangka hardtail motor custom","frame"],["Tangki teardrop","Tangki ramping berbentuk tetes air.","tangki bensin teardrop motor custom","tank"]],
+bobber:[["Jok solo","Jok tunggal khas bobber.","jok solo motor custom","seat"],["Spakbor bobbed","Spakbor dipotong pendek.","spakbor pendek motor custom","fender"],["Ban gambot","Ban lebar, kesan kekar.","ban gambot motor custom","tire"],["Knalpot pendek","Pipa pendek, suara garang.","knalpot pendek motor custom","pipe"]],
+cafe:[["Setang clip-on","Setang rendah menempel di fork.","setang clip on motor custom","bar"],["Jok buntut tawon","Jok ramping berekor lancip.","jok cafe racer buntut tawon","seat"],["Footpeg rearset","Pijakan kaki mundur ke belakang.","footpeg rearset motor custom","peg"],["Knalpot megaphone","Ujung melebar gaya balap klasik.","knalpot megaphone motor custom","pipe"]],
+scrambler:[["Knalpot tinggi","Menjauh dari lumpur dan air.","knalpot tinggi scrambler motor","pipe"],["Ban dual-purpose","Untuk aspal dan tanah.","ban dual purpose motor custom","tire"],["Skid plate","Pelindung bawah mesin.","skid plate motor custom","skid"],["Handguard","Pelindung tangan di setang.","handguard motor custom","bar"]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=[['DOMESTIK',-60],['INTERNASIONAL',0],['KEDUANYA',60]];
+let style='',parts=[],picked=new Set(),region=0,extra='',sound=true,ac;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* suara bengkel disintesis, sengaja pelan */
+function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function noise(dur,type,freq,vol,q=1){const c=ctx(),b=c.createBuffer(1,Math.ceil(c.sampleRate*dur),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;s.connect(f).connect(g).connect(c.destination);s.start()}
+function tone(type,f0,f1,dur,vol){const c=ctx(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur)}
+function engine(){const c=ctx(),t=c.currentTime,o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),am=c.createGain(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';l.type='square';
+[[o,45,110,55],[l,13,34,15]].forEach(([n,a,b,z])=>{n.frequency.setValueAtTime(a,t);n.frequency.linearRampToValueAtTime(b,t+.45);n.frequency.linearRampToValueAtTime(z,t+1.1)});
+am.gain.value=.55;lg.gain.value=.45;l.connect(lg).connect(am.gain);f.type='lowpass';f.frequency.value=650;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.16,t+.1);g.gain.exponentialRampToValueAtTime(.001,t+1.15);o.connect(f).connect(am).connect(g).connect(c.destination);o.start(t);l.start(t);o.stop(t+1.2);l.stop(t+1.2)}
+const S={
+clank(){noise(.09,'bandpass',2100,.3,5);tone('square',430,400,.14,.025);tone('triangle',1330,1290,.28,.04)},
+tick(){noise(.02,'highpass',3000,.16)},
+thunk(){tone('sine',150,50,.13,.25);noise(.03,'highpass',1500,.12)},
+hiss(){noise(.3,'highpass',4500,.05)},
+engine};
+function play(n){if(!sound)return;try{S[n]()}catch(e){}const g=$('#grille');g.classList.remove('hit');void g.offsetWidth;g.classList.add('hit')}
+
+function sparks(el){const r=el.getBoundingClientRect();for(let i=0;i<12;i++){const s=document.createElement('i');s.className='spark';s.style.left=r.left+9+'px';s.style.top=r.top+9+'px';s.style.setProperty('--x',Math.random()*100-30+'px');s.style.setProperty('--y',Math.random()*-80+10+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),600)}}
+function links(q){const e=encodeURIComponent((q+' '+extra).trim()),a=[];
+if(region!==1)a.push(['Tokopedia','https://www.tokopedia.com/search?q='],['Shopee','https://shopee.co.id/search?keyword=']);
+if(region!==0)a.push(['eBay','https://www.ebay.com/sch/i.html?_nkw='],['AliExpress','https://www.aliexpress.com/wholesale?SearchText=']);
+return '<div class="links">'+a.map(l=>`<a href="${l[1]+e}" target="_blank" rel="noopener">${l[0]}</a>`).join('')+'</div>'}
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+function render(){
+$('#note').textContent=parts.length?`Budget ${rp(+$('#min').value||0)} – ${rp(+$('#max').value)}. Tautan belum menyaring harga; atur filternya di marketplace.`:'';
+$('#list').innerHTML=parts.length?parts.map((p,i)=>`<div class="part ${picked.has(i)?'in':''}"><label><input type="checkbox" data-i="${i}" ${picked.has(i)?'checked':''}><b>${esc(p[0])}</b><small>${picked.has(i)?'✔ terpasang':'pasang'}</small></label><p>${esc(p[1])}</p>${links(p[2])}</div>`).join(''):'<p>Layar kosong. Pilih gaya di GARASI, lalu tekan START.</p>';
+const keys=[...picked].map(i=>parts[i][3]);
+$$('.bike [data-k]').forEach(el=>el.classList.toggle('hot',keys.includes(el.dataset.k)));
+$('#build').innerHTML=picked.size?[...picked].map(i=>`<div class="part in"><b>${esc(parts[i][0])}</b><p>Beli langsung di:</p>${links(parts[i][2])}</div>`).join(''):'<p>Belum ada part terpasang. Buka ONDERDIL, lalu centang part.</p>'}
+function go(n){const s=$('#static');s.classList.add('on');play('hiss');
+setTimeout(()=>{$$('.page').forEach((p,i)=>p.classList.toggle('on',i===n));$$('.lens button').forEach((b,i)=>b.classList.toggle('on',i===n))},140);
+setTimeout(()=>s.classList.remove('on'),320)}
+function odo(){const v=+$('#max').value,d=String(v/1000).padStart(5,'0');$$('#odo span').forEach((el,i)=>el.style.transform=`translateY(${-d[i]*24}px)`);$('#kp').style.transform=`rotate(${(v-1e5)/(2e7-1e5)*270-135}deg)`}
+function fail(m){$('#err').textContent=m;play('clank');go(0)}
+
+$('#odo').innerHTML='<b><span>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></b>'.repeat(5);odo();render();
+$$('.chip').forEach(b=>b.onclick=()=>{style=b.dataset.s;$('#custom').value='';$$('.chip').forEach(x=>x.classList.toggle('on',x===b));$('#err').textContent='';play('clank')});
+$('#custom').oninput=e=>{if(e.target.value.trim()){style='';$$('.chip').forEach(x=>x.classList.remove('on'))}};
+$$('.lens button').forEach((b,i)=>b.onclick=()=>{play('thunk');go(i)});
+$('#max').oninput=()=>{odo();play('tick');render()};
+$('#kr').onclick=()=>{region=(region+1)%3;$('#kr').style.transform=`rotate(${R[region][1]}deg)`;$('#rl').textContent=R[region][0];play('tick');render()};
+$('#snd').onclick=()=>{sound=!sound;$('#snd').setAttribute('aria-pressed',sound);play('thunk')};
+$('#start').onclick=()=>{
+const c=$('#custom').value.trim();
+if(!style&&!c)return fail('Pilih atau ketik gaya dulu, bos.');
+if((+$('#min').value||0)>+$('#max').value)return fail('Minimum lebih besar dari maksimum. Putar knob harga atau turunkan minimum.');
+$('#err').textContent='';parts=style?P[style]:[[c,'Gaya ini belum dipetakan di demo; ini pencarian umum.',c+' motor custom','frame']];
+picked.clear();extra='';$('#extra').value='';
+$('#title').textContent='Onderdil: '+(style?$('.chip.on').textContent:c);
+play('engine');$('#lamp').classList.add('on');$('#rig').classList.add('busy');const g=$('#gauge');g.classList.remove('rev');void g.offsetWidth;g.classList.add('rev');
+setTimeout(()=>{render();go(1);$('#rig').classList.remove('busy')},800)};
+$('#list').onchange=e=>{const i=+e.target.dataset.i;if(e.target.checked){picked.add(i);sparks(e.target)}else picked.delete(i);play('clank');render();$(`#list input[data-i="${i}"]`).focus({preventScroll:true})};
+$('#refine').onclick=()=>{extra=$('#extra').value.trim();play('tick');setTimeout(()=>play('tick'),90);render();go(1)};
+</script>
+</body>
+</html>
